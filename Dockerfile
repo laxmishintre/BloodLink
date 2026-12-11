@@ -1,4 +1,4 @@
-FROM eclipse-temurin:17-jdk
+FROM eclipse-temurin:21-jdk
 WORKDIR /app
 COPY . .
 RUN mkdir -p bin && find . -path ./test -prune -o -name "*.java" -print > sources.txt && javac -d bin @sources.txt
