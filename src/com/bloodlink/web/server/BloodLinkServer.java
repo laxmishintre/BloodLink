@@ -34,7 +34,7 @@ public class BloodLinkServer {
     public BloodLinkServer(int port, Path frontendDir, DonorStore store) throws IOException {
         this.store = store;
         this.frontendDir = frontendDir.toAbsolutePath().normalize();
-        this.server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
+        this.server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
         this.executor = Executors.newVirtualThreadPerTaskExecutor();
         this.server.setExecutor(this.executor);
         registerRoutes();
